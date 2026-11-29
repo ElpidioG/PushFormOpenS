@@ -2,10 +2,10 @@ const mysql = require('mysql2');
 
 // Configuración de la base de datos
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root', 
-    password: '0417',  
-    database: 'nominaunapec', 
+    host: process.env.DB_HOST || 'localhost',
+    user: process.env.DB_USER || 'root', 
+    password: process.env.DB_PASSWORD || '',  
+    database: process.env.DB_NAME || 'nominaunapec', 
 });
 
 db.connect((err) => {
